@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños Rey!</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Pacifico&display=swap"
+        rel="stylesheet">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 3D Background Particles Component -->
+    <div id="threejs-canvas"></div>
+
+    <!-- Audio Element -> Cambiado a un archivo local (asegúrate de poner un mp3 válido en la carpeta, o usar este enlace) -->
+    <audio id="bg-music" src="img/audio rey.mpeg" loop></audio>
+
+    <main class="app-container">
+
+        <!-- INICIO SECTION -->
+        <section id="inicio" class="section active flex-center">
+            <div class="glass-panel text-center pulse-animation">
+                <h1 class="main-title"><span class="highlight">¡Feliz Cumpleaños</span><br><span
+                        class="highlight-rey">Rey!</span></h1>
+                <p class="subtitle mt-4">Presiona aquí para comenzar tu sorpresa</p>
+                <div class="button-group mt-8 flexbox">
+                    <button class="btn btn-primary btn-3d glow-effect" onclick="openGifts()">
+                        <span class="btn-text">Abrir Regalo 🎁</span>
+                    </button>
+                    <button class="btn btn-secondary btn-3d glow-effect" onclick="openMemories()">
+                        <span class="btn-text">Recuerdos 📸</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARTA SECTION -->
+        <section id="carta" class="section hidden">
+            <button class="btn btn-back float-top-left" onclick="goHome()">🔙 Volver</button>
+            <div class="letter-container text-center max-w-lg mx-auto flex-center-col">
+                <h2 class="section-title text-shadow">Para ti, Rey</h2>
+                <p class="instruction mt-2 mb-8 text-white">(Toca el sobre para abrir/cerrar tus deseos)</p>
+
+                <div class="envelope-wrapper" onclick="toggleEnvelope()">
+                    <div id="envelope" class="envelope">
+                        <div class="flap"></div>
+                        <div class="pocket">
+                            <div class="pocket-left"></div>
+                            <div class="pocket-right"></div>
+                            <div class="pocket-bottom"></div>
+                        </div>
+                        <div class="letter">
+                            <h3 class="greeting">¡Hola hijito!</h3>
+                            <p class="message">En este día tan especial te deseo lo mejor. Que todos tus sueños se
+                                cumplan, la pases increíble, y la vida te llene de alegría y muchas bendiciones.</p>
+                            <p class="message user-message">Eres una persona increíble y mereces todo lo bueno en esta
+                                vida y sabes que puedes contar siempre conmigo no lo dudes ni un instante ere mi unico y
+                                mejor amigo gracias por tu amistad tan bonita te quiero mucho y espero que nuestra
+                                amistad siga por muchos años mas hijito . ¡Feliz Cumpleaños y que vengan muchos más!</p>
+                            <p class="sign">Con mucho cariño.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECUERDOS SECTION -->
+        <section id="recuerdos" class="section hidden">
+            <button class="btn btn-back float-top-left z-20" onclick="goHome()">🔙 Volver</button>
+            <div class="gallery-container glass-panel mt-16 max-w-4xl mx-auto">
+                <h2 class="section-title text-center mb-10 text-shadow">Los Mejores Momentos</h2>
+                <div class="gallery">
+
+                    <!-- Video 3 -->
+                    <div class="gallery-item card-3d">
+                        <div class="img-wrapper">
+                            <video src="img/rey vid 4.mp4" autoplay loop muted playsinline aria-label="Video 3"></video>
+                        </div>
+                        <div class="caption">Recuerdos Vivos</div>
+                    </div>
+                    <!-- Foto 1 -->
+                    <div class="gallery-item card-3d">
+                        <div class="img-wrapper">
+                            <img src="img/rey 2.jpeg" alt="Recuerdo Foto 1">
+                        </div>
+                        <div class="caption">¡Buenos tiempos!</div>
+                    </div>
+                    <!-- Foto 2 -->
+                    <div class="gallery-item card-3d">
+                        <div class="img-wrapper">
+                            <img src="img/rey 3.jpeg" alt="Recuerdo Foto 2">
+                        </div>
+                        <div class="caption">Momentos Inolvidables</div>
+                    </div>
+                    <!-- Video 1 -->
+                    <div class="gallery-item card-3d">
+                        <div class="img-wrapper">
+                            <video src="img/rey vid 1.mp4" autoplay loop muted playsinline aria-label="Video 1"></video>
+                        </div>
+                        <div class="caption">Un Gran Día</div>
+                    </div>
+                    <!-- Foto 3 -->
+                    <div class="gallery-item card-3d">
+                        <div class="img-wrapper">
+                            <img src="img/rey 4.jpeg" alt="Recuerdo Foto 3">
+                        </div>
+                        <div class="caption">Día Especial</div>
+                    </div>
+                    <!-- Foto 4 -->
+                    <div class="gallery-item card-3d">
+                        <div class="img-wrapper">
+                            <img src="img/rey 5.jpeg" alt="Recuerdo Foto 4">
+                        </div>
+                        <div class="caption">Aventuras</div>
+                    </div>
+                    <!-- Video 2 -->
+                    <div class="gallery-item card-3d">
+                        <div class="img-wrapper">
+                            <video src="img/rey vid 6.mp4" autoplay loop muted playsinline aria-label="Video 2"></video>
+                        </div>
+                        <div class="caption">Alegría</div>
+                    </div>
+                    <!-- Foto 5 -->
+                    <div class="gallery-item card-3d">
+                        <div class="img-wrapper">
+                            <img src="img/rey 6.jpeg" alt="Recuerdo Foto 5">
+                        </div>
+                        <div class="caption">Sonrisas</div>
+                    </div>
+                    <!-- Foto 6 -->
+                    <div class="gallery-item card-3d">
+                        <div class="img-wrapper">
+                            <img src="img/rey 8.jpeg" alt="Recuerdo Foto 6">
+                        </div>
+                        <div class="caption">Juntos</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ThreeJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
